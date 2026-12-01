@@ -1,0 +1,8 @@
+{
+  "name": "Wolfram Notebook",
+  "description": "Interactive Wolfram Mathematica-style computational notebook with symbolic algebra, calculus, and KaTeX typesetting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

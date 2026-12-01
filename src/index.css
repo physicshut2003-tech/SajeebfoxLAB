@@ -1,0 +1,396 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+@import "mathlive/fonts.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+/* Authentic Wolfram Cloud Light Palette (Default) */
+:root {
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --toolbar-bg: #f5f5f5;
+  --bg-subtle: #f7f7f7;
+  --bg-hover: #eaeaea;
+  --border-hairline: #e2e2e2;
+  --border-strong: #c9c9c9;
+  --text-primary: #1a1a1a;
+  --text-secondary: #52525b;
+  --text-muted: #767676;
+  --text-math: #111111;
+  --gutter-label: #748899;
+  --accent-primary: #2b2b2b;
+  --accent-contrast: #ffffff;
+  --accent-active: #dd1100;
+  --caret-color: #1a1a1a;
+  --selection-bg: rgba(29, 95, 167, 0.18);
+  --placeholder-color: #64748b;
+  --placeholder-bg: rgba(100, 116, 139, 0.08);
+  --ml-placeholder-border: #64748b;
+  --ml-placeholder-fill: rgba(100, 116, 139, 0.08);
+  --ml-placeholder-focus-border: #0066cc;
+  --ml-placeholder-focus-fill: rgba(0, 102, 204, 0.14);
+  --ml-placeholder-focus-ring: rgba(0, 102, 204, 0.2);
+  --status-valid: #16a34a;
+  --status-warning: #d97706;
+  --status-error: #dc2626;
+  --scrollbar-track: #f5f5f5;
+  --scrollbar-thumb: #cfcfcf;
+  --scrollbar-thumb-hover: #a6a6a6;
+  --editor-active-line: rgba(0, 0, 0, 0.025);
+  --wc-lime-bg: #c5f059;
+  --wc-lime-text: #111111;
+  /* Authentic Wolfram Cloud Code Colors — Light Theme */
+  --syn-comment: #6a9955;
+  --syn-string: #666666;
+  --syn-function: #111111;
+  --syn-constant: #0f766e;
+  --syn-operator: #333333;
+  --syn-bracket-0: #333333;
+  --syn-bracket-1: #555555;
+  --syn-bracket-2: #1d5fa7;
+  --syn-variable: #111111;
+  --syn-undefined: #1d5fa7;
+  --syn-plain: #111111;
+}
+
+/* Wolfram Cloud Dark Mode */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #12151b;
+  --bg-surface: #181c24;
+  --toolbar-bg: #1e232c;
+  --bg-subtle: #1f242e;
+  --bg-hover: #282f3c;
+  --border-hairline: #2c3340;
+  --border-strong: #3e4758;
+  --text-primary: #e6e8ec;
+  --text-secondary: #9ca3af;
+  --text-muted: #7b8494;
+  --text-math: #f4f5f7;
+  --gutter-label: #7a94ad;
+  --accent-primary: #e6e8ec;
+  --accent-contrast: #12151b;
+  --accent-active: #ff5544;
+  --caret-color: #eab308;
+  --selection-bg: rgba(108, 182, 255, 0.24);
+  --placeholder-color: #94a3b8;
+  --placeholder-bg: rgba(148, 163, 184, 0.14);
+  --ml-placeholder-border: #94a3b8;
+  --ml-placeholder-fill: rgba(148, 163, 184, 0.14);
+  --ml-placeholder-focus-border: #facc15;
+  --ml-placeholder-focus-fill: rgba(250, 204, 21, 0.2);
+  --ml-placeholder-focus-ring: rgba(250, 204, 21, 0.25);
+  --status-valid: #22c55e;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+  --scrollbar-track: #12151b;
+  --scrollbar-thumb: #2f3644;
+  --scrollbar-thumb-hover: #464f61;
+  --editor-active-line: rgba(255, 255, 255, 0.035);
+  --wc-lime-bg: #4d7c0f;
+  --wc-lime-text: #f7fee7;
+  /* Syntax Highlighting — Dark Theme */
+  --syn-comment: #6a9955;
+  --syn-string: #ce9178;
+  --syn-function: #e6edf3;
+  --syn-constant: #b5cea8;
+  --syn-operator: #c9d1d9;
+  --syn-bracket-0: #ffd700;
+  --syn-bracket-1: #da70d6;
+  --syn-bracket-2: #6cb6ff;
+  --syn-variable: #e6edf3;
+  --syn-undefined: #6cb6ff;
+  --syn-plain: #e6edf3;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+}
+
+/* Keep Wolfram ASCII operators literal without ligature merging */
+.wolfram-code {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Pixel-locked multiline code editor, syntax overlay & gutter */
+.vscode-code-layer {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 6px 10px;
+  margin: 0;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  letter-spacing: 0px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  border: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.vscode-code-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  user-select: none;
+  background: transparent;
+  color: var(--syn-plain);
+}
+
+.vscode-code-textarea {
+  position: relative;
+  z-index: 10;
+  display: block;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--caret-color);
+  overflow: hidden;
+  resize: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.vscode-code-textarea::placeholder {
+  color: var(--text-muted);
+  -webkit-text-fill-color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.vscode-code-gutter {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 11px;
+  line-height: 20px;
+  padding: 6px 6px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0px;
+}
+
+/* Single-pass syntax token styles */
+.syn-comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.syn-string {
+  color: var(--syn-string);
+}
+.syn-function {
+  color: var(--syn-function);
+  font-weight: 600;
+}
+.syn-constant {
+  color: var(--syn-constant);
+}
+.syn-operator {
+  color: var(--syn-operator);
+}
+.syn-bracket-0 {
+  color: var(--syn-bracket-0);
+}
+.syn-bracket-1 {
+  color: var(--syn-bracket-1);
+}
+.syn-bracket-2 {
+  color: var(--syn-bracket-2);
+}
+.syn-variable {
+  color: var(--syn-variable);
+}
+.syn-undefined-symbol {
+  color: var(--syn-undefined);
+}
+.syn-plain {
+  color: var(--syn-plain);
+}
+
+/* Authentic Wolfram Cloud lime-green active function & matching bracket highlight */
+.wc-active-call-highlight {
+  background-color: var(--wc-lime-bg);
+  color: var(--wc-lime-text) !important;
+  border-radius: 2px;
+}
+
+/* Compact 2D Math Lines Container */
+.mathlive-lines-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  padding: 6px 10px;
+}
+
+/* Seamless, borderless MathLive 2D Visual Equation Editor */
+math-field.wolfram-mathfield {
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 5px 0 !important;
+  min-height: 28px !important;
+  line-height: 1.35 !important;
+  font-size: 14px;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  background: transparent !important;
+  color: var(--syn-variable);
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 150ms ease;
+  --caret-color: var(--caret-color);
+  --selection-background-color: var(--selection-bg);
+  --selection-color: var(--syn-variable);
+  --contains-highlight-background-color: transparent;
+  --placeholder-color: var(--placeholder-color);
+  --placeholder-background-color: var(--placeholder-bg);
+  --smart-fence-color: var(--accent-active);
+  --text-font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+}
+
+math-field.wolfram-mathfield:focus,
+math-field.wolfram-mathfield:focus-within {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+math-field.wolfram-mathfield::part(container) {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+math-field.wolfram-mathfield::part(content) {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+math-field.wolfram-mathfield::part(virtual-keyboard-toggle),
+math-field.wolfram-mathfield::part(menu-toggle) {
+  display: none;
+}
+
+/* Crisp KaTeX output styling */
+.wolfram-katex .katex-display {
+  margin: 0;
+  text-align: left;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.1rem 0;
+}
+
+.wolfram-katex .katex {
+  font-size: 1.08rem;
+  color: var(--text-math);
+  line-height: 1.45;
+}
+
+.wolfram-katex .katex-display > .katex {
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Compact, crisp KaTeX previews inside 2D Structures Drawer */
+.structures-katex-preview .katex {
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: inherit;
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Precision range slider for Manipulate controls */
+.wolfram-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  outline: none;
+}
+
+.wolfram-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.wolfram-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.wolfram-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+}
+
+.wolfram-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--selection-bg);
+}
+
+/* Subtle Plotly modebar styling */
+.js-plotly-plot .plotly .modebar {
+  background: transparent !important;
+  border: none !important;
+}
+
+.js-plotly-plot .plotly .modebar-group {
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+}
+
+.js-plotly-plot .plotly .modebar-btn path {
+  fill: var(--text-secondary) !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn:hover path,
+.js-plotly-plot .plotly .modebar-btn.active path {
+  fill: var(--text-primary) !important;
+}
